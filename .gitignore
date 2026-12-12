@@ -1,0 +1,21 @@
+# MPLAB X
+build/
+dist/
+debug/
+disassembly/
+nbproject/private/
+nbproject/Makefile-*
+nbproject/Package-*.bash
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editör / işletim sistemi
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
