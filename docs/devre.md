@@ -51,7 +51,7 @@ ve beklenen sonucu görmeden sonrakine geçmeyin.
 | Adım | Bağlayın | Beklenen sonuç |
 |---|---|---|
 | 1 | PIC, besleme, MCLR, kristal, alarm LED'i | Alarm LED'i yanar (su yok, sensör yok) |
-| 2 | USB-UART | Arayüz bağlanır; sıcaklık kartında "Sensör yok" yazar |
+| 2 | USB-UART | Arayüz bağlanır; Sıcaklık "Yok" görünür ve Durum'da "Sıcaklık okunamıyor" uyarısı çıkar |
 | 3 | LM75 ve pull-up'lar | En çok 1 saniyede oda sıcaklığı görünür |
 | 4 | Potansiyometre | Çevirdikçe toprak nemi %0-100 arasında değişir |
 | 5 | Su anahtarı | Kapatınca "Su var" olur, alarm söner |
@@ -81,6 +81,6 @@ Otomatik mod: nem %35 ve altında pompa açılır, yaklaşık %61'de kapanır. S
 | "Port açık ama veri gelmiyor" | TX/RX çapraz mı, GND ortak mı, doğru COM portu mu |
 | Veri geliyor ama "Bozuk veri" | Kristal 4 MHz mi, GND bağlantısı, uzun kablo |
 | Veri geliyor, komutlar işlemiyor | RC7 - TXD kablosu, modül 5V seviyesinde mi, mod Manuel mi |
-| Hep "Sensör yok" | SDA/SCL yer değişmiş olabilir, 4.7k'lar, LM75 adres uçları, modül beslemesi |
+| Sıcaklık hep "Yok" | SDA/SCL yer değişmiş olabilir, 4.7k'lar, LM75 adres uçları, modül beslemesi |
 | Sıcaklık anlamsız bir değerde | PIC'e `default` derlemesi mi yüklendi (`simulasyon` LM75 ile çalışmaz) |
 | PIC ara sıra yeniden başlıyor | 100 nF'lar, gevşek besleme kablosu |
