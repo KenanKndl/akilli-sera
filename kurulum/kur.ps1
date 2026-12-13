@@ -88,7 +88,7 @@ function Get-VirtualPorts {
 
 function Test-GuiPackages {
     if (-not (Test-Path $VenvPython)) { return $false }
-    $kod = "from importlib.metadata import version as v; import sys; sys.exit([v('customtkinter'), v('matplotlib'), v('pyserial')] != ['5.2.2', '3.11.2', '3.5'])"
+    $kod = "from importlib.metadata import version as v; import sys; sys.exit([v('customtkinter'), v('matplotlib'), v('pyserial'), v('pillow')] != ['5.2.2', '3.11.2', '3.5', '13.0.0'])"
     # PS 5.1, hata akışına yazılanı istisnaya çevirmesin.
     $ErrorActionPreference = 'SilentlyContinue'
     & $VenvPython -c $kod 2>$null
