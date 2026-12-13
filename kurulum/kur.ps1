@@ -1,4 +1,4 @@
-﻿# Akıllı Sera kurulumu. Kullanım: install_all.bat
+﻿# SAGE (Akıllı Sera) kurulumu. Kullanım: install_all.bat
 #   install_all.bat            eksik programları kurar
 #   install_all.bat -Kontrol   hiçbir şey kurmadan durumu gösterir
 param(
@@ -245,7 +245,7 @@ if ($KullaniciSid -and $KullaniciSid -ne $kimlik.User.Value) {
 }
 
 New-Item -ItemType Directory -Force $Temp | Out-Null
-Write-Host "`nAkıllı Sera kurulumu`n" -ForegroundColor Cyan
+Write-Host "`nSAGE kurulumu`n" -ForegroundColor Cyan
 
 if (-not $Kontrol) {
     Write-Host 'Eksik olanlar resmî sitelerinden indirilip kurulacak:'

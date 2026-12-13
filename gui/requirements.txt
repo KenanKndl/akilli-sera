@@ -1,3 +1,4 @@
 customtkinter==5.2.2
 matplotlib==3.11.2
 pyserial==3.5
+pillow==13.0.0

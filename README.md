@@ -1,6 +1,6 @@
-# Akıllı Sera
+# SAGE
 
-PIC16F87x tabanlı, PC'den izlenen ve kontrol edilen akıllı sera sistemi.
+**S**mart **A**utomated **G**reenhouse **E**nvironment: PIC16F87x tabanlı, PC'den izlenen ve kontrol edilen akıllı sera sistemi.
 Introduction to Microcomputers, 2026-27 Güz dönem projesi.
 
 ![Arayüz](docs/arayuz.png)
