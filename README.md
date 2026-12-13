@@ -21,3 +21,7 @@ Introduction to Microcomputers, 2026-27 Güz dönem projesi.
 
 - **20 Aralık 2026:** kaynak kodlar (ZIP) ve rapor (PDF, en fazla 8 sayfa)
 - **23 Aralık 2026:** canlı demo
+
+## Kurulum
+
+`install_all.bat` dosyasına çift tıklayın. Sürümler, kaynaklar ve elle kurulum: [docs/kurulum.md](docs/kurulum.md)
