@@ -1,0 +1,272 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="60 40 1440 960" font-family="Arial, sans-serif"><style>.w{fill:none;stroke:#222;stroke-width:2}.p{fill:#fff;stroke:#222;stroke-width:2}.f{fill:#222}.b{fill:#f4f6f8;stroke:#222;stroke-width:2.5}.t{font-size:15px;fill:#222}.n{font-size:13px;fill:#666}.h{font-size:20px;font-weight:bold;fill:#222}</style><rect x="60" y="40" width="1440" height="960" fill="#fff"/><rect class="b" x="560" y="100" width="240" height="870" rx="4"/>
+<text class="h" x="680" y="400" text-anchor="middle">PIC16F877A</text>
+<text class="t" x="680" y="422" text-anchor="middle">40 bacaklı DIP</text>
+<polyline class="w" points="560,180 520,180"/>
+<text class="t" x="568" y="185" text-anchor="start">MCLR</text>
+<text class="n" x="552" y="174" text-anchor="end">1</text>
+<polyline class="w" points="520,180 440,180"/>
+<circle cx="440" cy="180" r="4"/>
+<polyline class="w" points="440,110 440,100"/>
+<polyline class="w" points="430,100 450,100"/>
+<text class="n" x="440" y="94" text-anchor="middle">+5V</text>
+<polyline class="w" points="440,110 440,125"/>
+<polyline class="w" points="440,165 440,180"/>
+<rect class="p" x="432" y="125" width="16" height="40"/>
+<text class="t" x="454" y="150" text-anchor="start">10k</text>
+<polyline class="w" points="440,180 363,180"/>
+<polyline class="w" points="407,180 330,180"/>
+<circle class="p" cx="363" cy="180" r="4"/>
+<circle class="p" cx="407" cy="180" r="4"/>
+<polyline class="w" points="361,170 409,170"/>
+<polyline class="w" points="385,170 385,160"/>
+<text class="t" x="385" y="152" text-anchor="middle"></text>
+<text class="t" x="385" y="212" text-anchor="middle">RESET</text>
+<polyline class="w" points="330,180 310,180"/>
+<polyline class="w" points="310,180 310,190"/>
+<polyline class="w" points="296,190 324,190"/>
+<polyline class="w" points="301,195 319,195"/>
+<polyline class="w" points="306,200 314,200"/>
+<polyline class="w" points="560,300 520,300"/>
+<text class="t" x="568" y="305" text-anchor="start">RA0/AN0</text>
+<text class="n" x="552" y="294" text-anchor="end">2</text>
+<polyline class="w" points="520,300 330,300"/>
+<polygon class="f" points="318,300 332,294 332,306"/>
+<polyline class="w" points="310,262 310,252"/>
+<polyline class="w" points="300,252 320,252"/>
+<text class="n" x="310" y="246" text-anchor="middle">+5V</text>
+<polyline class="w" points="310,262 310,275"/>
+<rect class="p" x="302" y="275" width="16" height="50"/>
+<polyline class="w" points="310,325 310,335"/>
+<polyline class="w" points="310,335 310,345"/>
+<polyline class="w" points="296,345 324,345"/>
+<polyline class="w" points="301,350 319,350"/>
+<polyline class="w" points="306,355 314,355"/>
+<text class="t" x="290" y="296" text-anchor="end">10k potansiyometre</text>
+<text class="t" x="290" y="316" text-anchor="end">(toprak nemi)</text>
+<polyline class="w" points="560,430 520,430"/>
+<text class="t" x="568" y="435" text-anchor="start">VDD</text>
+<text class="n" x="552" y="424" text-anchor="end">11, 32</text>
+<polyline class="w" points="560,530 520,530"/>
+<text class="t" x="568" y="535" text-anchor="start">VSS</text>
+<text class="n" x="552" y="524" text-anchor="end">12, 31</text>
+<polyline class="w" points="520,430 300,430"/>
+<polyline class="w" points="520,530 300,530"/>
+<polyline class="w" points="300,430 300,420"/>
+<polyline class="w" points="290,420 310,420"/>
+<text class="n" x="300" y="414" text-anchor="middle">+5V</text>
+<polyline class="w" points="300,530 300,540"/>
+<polyline class="w" points="286,540 314,540"/>
+<polyline class="w" points="291,545 309,545"/>
+<polyline class="w" points="296,550 304,550"/>
+<polyline class="w" points="480,430 480,476"/>
+<polyline class="w" points="480,484 480,530"/>
+<polyline class="w" points="466,476 494,476"/>
+<polyline class="w" points="466,484 494,484"/>
+<text class="t" x="460" y="485" text-anchor="end">100 nF</text>
+<polyline class="w" points="370,430 370,476"/>
+<polyline class="w" points="370,484 370,530"/>
+<polyline class="w" points="356,476 384,476"/>
+<polyline class="w" points="356,484 384,484"/>
+<text class="t" x="350" y="485" text-anchor="end">47 µF</text>
+<text class="t" x="360" y="470" text-anchor="end">+</text>
+<circle cx="480" cy="430" r="4"/>
+<circle cx="480" cy="530" r="4"/>
+<circle cx="370" cy="430" r="4"/>
+<circle cx="370" cy="530" r="4"/>
+<text class="t" x="340" y="570" text-anchor="middle">100 nF: her VDD/VSS çiftine bir tane</text>
+<polyline class="w" points="560,630 520,630"/>
+<text class="t" x="568" y="635" text-anchor="start">OSC1</text>
+<text class="n" x="552" y="624" text-anchor="end">13</text>
+<polyline class="w" points="560,710 520,710"/>
+<text class="t" x="568" y="715" text-anchor="start">OSC2</text>
+<text class="n" x="552" y="704" text-anchor="end">14</text>
+<polyline class="w" points="520,630 360,630"/>
+<polyline class="w" points="520,710 360,710"/>
+<circle cx="450" cy="630" r="4"/>
+<circle cx="450" cy="710" r="4"/>
+<polyline class="w" points="450,630 450,656"/>
+<polyline class="w" points="450,684 450,710"/>
+<polyline class="w" points="434,656 466,656"/>
+<polyline class="w" points="434,684 466,684"/>
+<rect class="p" x="436" y="661" width="28" height="18"/>
+<text class="t" x="474" y="675" text-anchor="start">4 MHz</text>
+<polyline class="w" points="360,630 326,630"/>
+<polyline class="w" points="334,630 300,630"/>
+<polyline class="w" points="326,618 326,642"/>
+<polyline class="w" points="334,618 334,642"/>
+<text class="t" x="330" y="612" text-anchor="middle">22 pF</text>
+<polyline class="w" points="360,710 326,710"/>
+<polyline class="w" points="334,710 300,710"/>
+<polyline class="w" points="326,698 326,722"/>
+<polyline class="w" points="334,698 334,722"/>
+<text class="t" x="330" y="692" text-anchor="middle">22 pF</text>
+<polyline class="w" points="300,630 270,630 270,710 300,710"/>
+<circle cx="270" cy="710" r="4"/>
+<polyline class="w" points="270,710 270,720"/>
+<polyline class="w" points="256,720 284,720"/>
+<polyline class="w" points="261,725 279,725"/>
+<polyline class="w" points="266,730 274,730"/>
+<polyline class="w" points="560,830 520,830"/>
+<text class="t" x="568" y="835" text-anchor="start">RB0</text>
+<text class="n" x="552" y="824" text-anchor="end">33</text>
+<polyline class="w" points="520,830 440,830"/>
+<polyline class="w" points="440,830 363,830"/>
+<polyline class="w" points="407,830 330,830"/>
+<circle class="p" cx="363" cy="830" r="4"/>
+<circle class="p" cx="407" cy="830" r="4"/>
+<polyline class="w" points="366,827 403,812"/>
+<text class="t" x="385" y="802" text-anchor="middle">Su seviye anahtarı</text>
+<polyline class="w" points="330,830 290,830 290,920"/>
+<polyline class="w" points="560,920 520,920"/>
+<text class="t" x="568" y="925" text-anchor="start">RB1</text>
+<text class="n" x="552" y="914" text-anchor="end">34</text>
+<polyline class="w" points="520,920 440,920"/>
+<polyline class="w" points="440,920 363,920"/>
+<polyline class="w" points="407,920 330,920"/>
+<circle class="p" cx="363" cy="920" r="4"/>
+<circle class="p" cx="407" cy="920" r="4"/>
+<polyline class="w" points="361,910 409,910"/>
+<polyline class="w" points="385,910 385,900"/>
+<text class="t" x="385" y="892" text-anchor="middle">Mod butonu</text>
+<polyline class="w" points="330,920 290,920"/>
+<circle cx="290" cy="920" r="4"/>
+<polyline class="w" points="290,920 290,930"/>
+<polyline class="w" points="276,930 304,930"/>
+<polyline class="w" points="281,935 299,935"/>
+<polyline class="w" points="286,940 294,940"/>
+<polyline class="w" points="800,180 840,180"/>
+<text class="t" x="792" y="185" text-anchor="end">RC2/CCP1</text>
+<text class="n" x="808" y="174" text-anchor="start">17</text>
+<polyline class="w" points="840,180 873,180"/>
+<polyline class="w" points="917,180 950,180"/>
+<rect class="p" x="873" y="172" width="44" height="16"/>
+<text class="t" x="895" y="166" text-anchor="middle">330 Ω</text>
+<polyline class="w" points="950,180 979,180"/>
+<polyline class="w" points="1001,180 1030,180"/>
+<polygon class="p" style="fill:#7fd18b" points="979,168 979,192 1001,180"/>
+<polyline class="w" points="1001,168 1001,192"/>
+<polyline class="w" points="992,165 1000,155"/>
+<polyline class="w" points="1000,167 1008,157"/>
+<text class="t" x="1052" y="185" text-anchor="start">Fan (PWM)</text>
+<polyline class="w" points="1030,180 1040,180"/>
+<polyline class="w" points="800,260 840,260"/>
+<text class="t" x="792" y="265" text-anchor="end">RD0</text>
+<text class="n" x="808" y="254" text-anchor="start">19</text>
+<polyline class="w" points="840,260 873,260"/>
+<polyline class="w" points="917,260 950,260"/>
+<rect class="p" x="873" y="252" width="44" height="16"/>
+<text class="t" x="895" y="246" text-anchor="middle">330 Ω</text>
+<polyline class="w" points="950,260 979,260"/>
+<polyline class="w" points="1001,260 1030,260"/>
+<polygon class="p" style="fill:#7fb3f0" points="979,248 979,272 1001,260"/>
+<polyline class="w" points="1001,248 1001,272"/>
+<polyline class="w" points="992,245 1000,235"/>
+<polyline class="w" points="1000,247 1008,237"/>
+<text class="t" x="1052" y="265" text-anchor="start">Pompa</text>
+<polyline class="w" points="1030,260 1040,260"/>
+<polyline class="w" points="800,340 840,340"/>
+<text class="t" x="792" y="345" text-anchor="end">RD1</text>
+<text class="n" x="808" y="334" text-anchor="start">20</text>
+<polyline class="w" points="840,340 873,340"/>
+<polyline class="w" points="917,340 950,340"/>
+<rect class="p" x="873" y="332" width="44" height="16"/>
+<text class="t" x="895" y="326" text-anchor="middle">330 Ω</text>
+<polyline class="w" points="950,340 979,340"/>
+<polyline class="w" points="1001,340 1030,340"/>
+<polygon class="p" style="fill:#f08a8a" points="979,328 979,352 1001,340"/>
+<polyline class="w" points="1001,328 1001,352"/>
+<polyline class="w" points="992,325 1000,315"/>
+<polyline class="w" points="1000,327 1008,317"/>
+<text class="t" x="1052" y="345" text-anchor="start">Alarm</text>
+<polyline class="w" points="1030,340 1040,340"/>
+<polyline class="w" points="1040,180 1040,340"/>
+<circle cx="1040" cy="260" r="4"/>
+<circle cx="1040" cy="340" r="4"/>
+<polyline class="w" points="1040,340 1040,350"/>
+<polyline class="w" points="1026,350 1054,350"/>
+<polyline class="w" points="1031,355 1049,355"/>
+<polyline class="w" points="1036,360 1044,360"/>
+<polyline class="w" points="800,480 840,480"/>
+<text class="t" x="792" y="485" text-anchor="end">RC3/SCL</text>
+<text class="n" x="808" y="474" text-anchor="start">18</text>
+<polyline class="w" points="800,540 840,540"/>
+<text class="t" x="792" y="545" text-anchor="end">RC4/SDA</text>
+<text class="n" x="808" y="534" text-anchor="start">23</text>
+<polyline class="w" points="840,480 1130,480"/>
+<polyline class="w" points="840,540 1130,540"/>
+<polyline class="w" points="920,400 920,390"/>
+<polyline class="w" points="910,390 930,390"/>
+<text class="n" x="920" y="384" text-anchor="middle">+5V</text>
+<polyline class="w" points="1010,400 1010,390"/>
+<polyline class="w" points="1000,390 1020,390"/>
+<text class="n" x="1010" y="384" text-anchor="middle">+5V</text>
+<polyline class="w" points="920,400 920,420"/>
+<polyline class="w" points="920,460 920,480"/>
+<rect class="p" x="912" y="420" width="16" height="40"/>
+<text class="t" x="934" y="445" text-anchor="start">4.7k</text>
+<polyline class="w" points="1010,400 1010,420"/>
+<polyline class="w" points="1010,460 1010,480"/>
+<rect class="p" x="1002" y="420" width="16" height="40"/>
+<text class="t" x="1024" y="445" text-anchor="start"></text>
+<polyline class="w" points="1010,480 1010,540"/>
+<text class="t" x="1024" y="445" text-anchor="start">4.7k</text>
+<circle cx="920" cy="480" r="4"/>
+<circle cx="1010" cy="540" r="4"/>
+<rect class="b" x="1130" y="430" width="180" height="190" rx="4"/>
+<text class="h" x="1220" y="525" text-anchor="middle"></text>
+<text class="h" x="1235" y="525" text-anchor="middle">LM75</text>
+<text class="t" x="1235" y="547" text-anchor="middle">adres 0x48</text>
+<text class="t" x="1140" y="485" text-anchor="start">SCL</text>
+<text class="t" x="1140" y="545" text-anchor="start">SDA</text>
+<text class="t" x="1290" y="455" text-anchor="end">VCC</text>
+<text class="t" x="1140" y="605" text-anchor="start">A0 A1 A2 GND</text>
+<polyline class="w" points="1310,450 1340,450"/>
+<polyline class="w" points="1340,450 1340,440"/>
+<polyline class="w" points="1330,440 1350,440"/>
+<text class="n" x="1340" y="434" text-anchor="middle">+5V</text>
+<polyline class="w" points="1130,600 1100,600"/>
+<polyline class="w" points="1100,600 1100,610"/>
+<polyline class="w" points="1086,610 1114,610"/>
+<polyline class="w" points="1091,615 1109,615"/>
+<polyline class="w" points="1096,620 1104,620"/>
+<polyline class="w" points="800,710 840,710"/>
+<text class="t" x="792" y="715" text-anchor="end">RC6/TX</text>
+<text class="n" x="808" y="704" text-anchor="start">25</text>
+<polyline class="w" points="800,770 840,770"/>
+<text class="t" x="792" y="775" text-anchor="end">RC7/RX</text>
+<text class="n" x="808" y="764" text-anchor="start">26</text>
+<polyline class="w" points="840,710 1130,710"/>
+<polyline class="w" points="840,770 1130,770"/>
+<text class="n" x="985" y="703" text-anchor="middle">TX → RXD</text>
+<text class="n" x="985" y="763" text-anchor="middle">RX ← TXD</text>
+<rect class="b" x="1130" y="670" width="180" height="180" rx="4"/>
+<text class="h" x="1220" y="760" text-anchor="middle"></text>
+<text class="h" x="1235" y="755" text-anchor="middle">USB-UART</text>
+<text class="t" x="1235" y="800" text-anchor="middle">5V sinyal</text>
+<text class="t" x="1140" y="715" text-anchor="start">RXD</text>
+<text class="t" x="1140" y="775" text-anchor="start">TXD</text>
+<text class="t" x="1140" y="835" text-anchor="start">GND</text>
+<text class="t" x="1300" y="695" text-anchor="end">5V</text>
+<polyline class="w" points="1310,690 1340,690"/>
+<polyline class="w" points="1340,690 1340,680"/>
+<polyline class="w" points="1330,680 1350,680"/>
+<text class="n" x="1340" y="674" text-anchor="middle">+5V</text>
+<text class="t" x="1365" y="695" text-anchor="start">(besleme)</text>
+<polyline class="w" points="1130,830 1100,830"/>
+<polyline class="w" points="1100,830 1100,840"/>
+<polyline class="w" points="1086,840 1114,840"/>
+<polyline class="w" points="1091,845 1109,845"/>
+<polyline class="w" points="1096,850 1104,850"/>
+<polyline class="w" points="1310,790 1350,790"/>
+<text class="t" x="1358" y="795" text-anchor="start">USB → PC</text>
+<polyline class="w" points="800,880 840,880"/>
+<text class="t" x="792" y="885" text-anchor="end">RB6/PGC</text>
+<text class="n" x="808" y="874" text-anchor="start">39</text>
+<polyline class="w" points="800,930 840,930"/>
+<text class="t" x="792" y="935" text-anchor="end">RB7/PGD</text>
+<text class="n" x="808" y="924" text-anchor="start">40</text>
+<polyline class="w" points="840,880 900,880"/>
+<polyline class="w" points="840,930 900,930"/>
+<rect class="b" x="900" y="860" width="170" height="90" rx="4"/>
+<text class="h" x="985" y="905" text-anchor="middle">PICkit</text>
+<text class="t" x="985" y="927" text-anchor="middle">MCLR, +5V, GND ortak</text></svg>

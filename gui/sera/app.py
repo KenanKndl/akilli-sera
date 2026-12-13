@@ -122,7 +122,7 @@ class HistoryChart(ctk.CTkFrame):
         index = None
         if self._hover_x is not None and ages:
             index = min(range(len(ages)), key=lambda i: abs(ages[i] - self._hover_x))
-            if math.isnan(self._samples[index][1]):
+            if math.isnan(self._samples[index][2]):
                 index = None
         for cursor in self._cursors:
             cursor.set_visible(index is not None)
@@ -132,7 +132,8 @@ class HistoryChart(ctk.CTkFrame):
         if index is not None:
             _, temperature, soil = self._samples[index]
             age = f"{abs(ages[index]):.0f} sn önce"
-            texts = (f"{age}: {temperature:.0f} °C", f"{age}: %{soil:.0f}")
+            temperature_text = "veri yok" if math.isnan(temperature) else f"{temperature:.0f} °C"
+            texts = (f"{age}: {temperature_text}", f"{age}: %{soil:.0f}")
         for axes, text in zip((self._temperature_axes, self._soil_axes), texts):
             axes.set_title(text, loc="right", color=TEXT, fontsize=10)
 
@@ -157,6 +158,7 @@ class SeraApp(ctk.CTk):
         self._source = None
         self._reader = None
         self._ports: dict[str, str] = {}
+        self._connected_to = ""
         self._last_packet = 0.0
         self._hold_until = 0.0
         self._fan_job = None
@@ -240,12 +242,17 @@ class SeraApp(ctk.CTk):
         self._hint = ctk.CTkLabel(panel, text="", text_color=TEXT_MUTED, justify="left", wraplength=240)
         self._hint.grid(row=5, column=0, sticky="w", padx=16, pady=(8, 0))
 
-        # Yalnızca simülasyonda görünür: su seviye anahtarının yerine geçer.
+        # Yalnızca simülasyonda görünür: su seviye anahtarının ve sensör kablosunun yerine geçer.
         self._sim_water_value = tk.BooleanVar(self, True)
         self._sim_water_switch = ctk.CTkSwitch(
-            panel, text="Simülasyon: depoda su var", variable=self._sim_water_value, command=self._on_sim_water
+            panel, text="Simülasyon: depoda su var", variable=self._sim_water_value, command=self._on_sim_changed
         )
-        self._sim_water_switch.grid(row=6, column=0, sticky="w", padx=16, pady=(20, 12))
+        self._sim_water_switch.grid(row=6, column=0, sticky="w", padx=16, pady=(20, 4))
+        self._sim_sensor_value = tk.BooleanVar(self, True)
+        self._sim_sensor_switch = ctk.CTkSwitch(
+            panel, text="Simülasyon: sensör bağlı", variable=self._sim_sensor_value, command=self._on_sim_changed
+        )
+        self._sim_sensor_switch.grid(row=7, column=0, sticky="w", padx=16, pady=(4, 12))
 
     def _build_log(self) -> None:
         self._log_box = ctk.CTkTextbox(
@@ -288,13 +295,16 @@ class SeraApp(ctk.CTk):
         self._hold_until = 0.0
         self._waiting_for_data = False
         self._chart.clear()
-        self._set_status(f"Bağlı: {name}", GOOD)
+        self._connected_to = self._ports.get(name, name)
+        self._set_status(f"Bağlı: {self._connected_to}", GOOD)
         self._connect_button.configure(text="Bağlantıyı kes")
         self._port_menu.configure(state="disabled")
         self._refresh_button.configure(state="disabled")
         if name == SIMULATION:
             self._sim_water_value.set(True)
+            self._sim_sensor_value.set(True)
             self._sim_water_switch.grid()
+            self._sim_sensor_switch.grid()
         self._log(f"Bağlandı: {name}")
 
     def _disconnect(self, message: str, color: str = TEXT_MUTED) -> None:
@@ -310,6 +320,7 @@ class SeraApp(ctk.CTk):
         self._port_menu.configure(state="normal")
         self._refresh_button.configure(state="normal")
         self._sim_water_switch.grid_remove()
+        self._sim_sensor_switch.grid_remove()
         self._clear_values()
 
     def _clear_values(self) -> None:
@@ -348,7 +359,7 @@ class SeraApp(ctk.CTk):
             self._last_packet = now
             if self._waiting_for_data:
                 self._waiting_for_data = False
-                self._set_status(f"Bağlı: {self._port_menu.get()}", GOOD)
+                self._set_status(f"Bağlı: {self._connected_to}", GOOD)
             self._show_telemetry(now, p.decode_telemetry(frames[-1]))
         elif now - self._last_packet > DATA_TIMEOUT and not self._waiting_for_data:
             self._waiting_for_data = True
@@ -357,11 +368,14 @@ class SeraApp(ctk.CTk):
             self._log("HATA Veri gelmiyor")
 
     def _show_telemetry(self, now: float, t: p.Telemetry) -> None:
-        self._temperature_card.show(f"{t.temperature} °C")
+        if t.sensor_error:
+            self._temperature_card.show("⚠ Sensör yok", CRITICAL)
+        else:
+            self._temperature_card.show(f"{t.temperature} °C")
         self._soil_card.show(f"%{t.soil_percent}")
         self._water_card.show("✓ Su var" if t.water_ok else "⚠ Boş", TEXT if t.water_ok else CRITICAL)
         self._alarm_card.show("⚠ Alarm" if t.alarm else "✓ Normal", CRITICAL if t.alarm else GOOD)
-        self._chart.add(now, t.temperature, t.soil_percent)
+        self._chart.add(now, math.nan if t.sensor_error else t.temperature, t.soil_percent)
 
         if now < self._hold_until:
             return
@@ -419,9 +433,10 @@ class SeraApp(ctk.CTk):
     def _on_pump_changed(self) -> None:
         self._send(p.CMD_PUMP, int(self._pump_value.get()))
 
-    def _on_sim_water(self) -> None:
+    def _on_sim_changed(self) -> None:
         if isinstance(self._source, SimulatedSource):
             self._source.water_ok = self._sim_water_value.get()
+            self._source.sensor_ok = self._sim_sensor_value.get()
 
     # --- Diğer ---
 

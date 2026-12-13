@@ -15,6 +15,7 @@ FLAG_WATER = 0x01
 FLAG_PUMP = 0x02
 FLAG_AUTO = 0x04
 FLAG_ALARM = 0x08
+FLAG_SENSOR_ERROR = 0x10
 
 
 @dataclass(frozen=True)
@@ -26,6 +27,7 @@ class Telemetry:
     pump_on: bool
     auto: bool
     alarm: bool
+    sensor_error: bool = False  # True ise temperature eski değerdir
 
     @property
     def soil_percent(self) -> int:
@@ -46,6 +48,7 @@ def encode_telemetry(t: Telemetry) -> bytes:
         | FLAG_PUMP * t.pump_on
         | FLAG_AUTO * t.auto
         | FLAG_ALARM * t.alarm
+        | FLAG_SENSOR_ERROR * t.sensor_error
     )
     body = bytes([t.temperature & 0xFF, t.soil, t.fan, flags])
     return bytes([TELEMETRY_START]) + body + bytes([checksum(body)])
@@ -96,4 +99,5 @@ def decode_telemetry(frame: bytes) -> Telemetry:
         pump_on=bool(flags & FLAG_PUMP),
         auto=bool(flags & FLAG_AUTO),
         alarm=bool(flags & FLAG_ALARM),
+        sensor_error=bool(flags & FLAG_SENSOR_ERROR),
     )

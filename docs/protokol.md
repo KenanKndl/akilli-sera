@@ -1,7 +1,7 @@
-# PC - PIC haberleşme protokolü (taslak)
+# PC - PIC haberleşme protokolü
 
 9600 baud, 8N1. Paketler sabit uzunlukta ve ikilidir (binary).
-Arayüzdeki karşılığı: `gui/sera/protocol.py`. Burası değişirse orası da değişmeli.
+Karşılıkları: `gui/sera/protocol.py` ve `firmware/sera.X/usart.asm`. Burası değişirse onlar da değişmeli.
 
 ## Telemetri: PIC -> PC (6 byte, 500 ms'de bir)
 
@@ -14,7 +14,8 @@ Arayüzdeki karşılığı: `gui/sera/protocol.py`. Burası değişirse orası d
 | 4 | Durum bitleri | Aşağıda |
 | 5 | Sağlama | 1-4. byte'ların toplamının alt 8 biti |
 
-Durum bitleri: `bit0` depoda su var, `bit1` pompa açık, `bit2` otomatik mod, `bit3` alarm. Diğerleri 0.
+Durum bitleri: `bit0` depoda su var, `bit1` pompa açık, `bit2` otomatik mod, `bit3` alarm (su yok veya sensör hatası), `bit4` sıcaklık sensörü okunamıyor. Diğerleri 0.
+`bit4` 1 iken sıcaklık alanı son geçerli değerdir.
 
 ## Komut: PC -> PIC (4 byte)
 
@@ -33,7 +34,8 @@ Durum bitleri: `bit0` depoda su var, `bit1` pompa açık, `bit2` otomatik mod, `
 
 ## Kurallar
 
-- Sağlaması tutmayan paket yok sayılır.
+- Sağlaması tutmayan paket yok sayılır. Yarım kalan komut 150-200 ms sonra atılır.
 - Ayrı bir onay paketi yok: PIC komutu uygular, yeni durum sonraki telemetride görünür.
 - `F` ve `P` yalnızca manuel modda geçerlidir.
+- Sensör okunamıyorsa otomatik modda fan güvenlik için çalışır.
 - Depoda su yoksa pompa hiçbir modda çalışmaz ve alarm biti 1 olur.

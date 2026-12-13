@@ -73,6 +73,7 @@ class SimulatedSource:
         self._pump = False
         self._auto = True
         self.water_ok = True
+        self.sensor_ok = True
 
     def read(self) -> bytes:
         now = self._clock()
@@ -97,7 +98,7 @@ class SimulatedSource:
 
     def _step(self) -> None:
         if self._auto:
-            if self._temperature >= self.FAN_ON_TEMPERATURE:
+            if not self.sensor_ok or self._temperature >= self.FAN_ON_TEMPERATURE:
                 self._fan = 200
             elif self._temperature <= self.FAN_OFF_TEMPERATURE:
                 self._fan = 0
@@ -122,5 +123,6 @@ class SimulatedSource:
             water_ok=self.water_ok,
             pump_on=self._pump,
             auto=self._auto,
-            alarm=not self.water_ok,
+            alarm=not self.water_ok or not self.sensor_ok,
+            sensor_error=not self.sensor_ok,
         )

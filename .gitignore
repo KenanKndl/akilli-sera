@@ -3,9 +3,9 @@ build/
 dist/
 debug/
 disassembly/
-nbproject/private/
-nbproject/Makefile-*
-nbproject/Package-*.bash
+**/nbproject/private/
+**/nbproject/Makefile-*
+**/nbproject/Package-*.bash
 
 # Python
 __pycache__/

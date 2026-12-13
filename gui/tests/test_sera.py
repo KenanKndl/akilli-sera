@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from sera import protocol as p
 from sera.sources import SimulatedSource
 
-SAMPLE = p.Telemetry(-5, 0xAA, 200, True, False, True, False)
+SAMPLE = p.Telemetry(-5, 0xAA, 200, True, False, True, False, True)
 
 
 def telemetry_reader():
@@ -75,6 +75,12 @@ class SimulationTest(unittest.TestCase):
         state = self.run_for(1)[-1]
         self.assertFalse(state.pump_on)
         self.assertTrue(state.alarm)
+
+    def test_missing_sensor_raises_alarm_and_runs_fan(self):
+        self.source.sensor_ok = False
+        state = self.run_for(1)[-1]
+        self.assertTrue(state.sensor_error and state.alarm)
+        self.assertGreater(state.fan, 0)
 
 
 if __name__ == "__main__":
