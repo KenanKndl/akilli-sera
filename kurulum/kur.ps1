@@ -19,6 +19,7 @@ $PicSimLab = 'C:\Program Files\PicsimLab\picsimlab.exe'
 $Com0com = 'C:\Program Files (x86)\com0com'
 $Mplab = 'C:\Program Files\Microchip\MPLABX\v6.20'
 $MplabIde = Join-Path $Mplab 'mplab_platform\bin\mplab_ide64.exe'
+$MplabAyarlari = 'mplab_ide.conf', 'mplab_ipe.conf' | ForEach-Object { Join-Path $Mplab "mplab_platform\etc\$_" }
 $MplabSayfa = 'https://www.microchip.com/en-us/tools-resources/archives/mplab-ecosystem'
 $Temp = Join-Path $env:TEMP 'akilli-sera-kurulum'
 
@@ -97,6 +98,16 @@ function Test-GuiPackages {
 function Test-Mplab {
     # Kurulum sürerken dosyalar yerinde görünür; bitmesini bekle.
     (Test-Path $MplabIde) -and -not (Get-Process 'MPLABX-v6.20-windows-installer*' -ErrorAction SilentlyContinue)
+}
+
+# Türkçe Windows'ta MPLAB X simülatörü açılmıyor ("null" hatası). Yalnızca MPLAB X'i
+# İngilizce başlatmak sorunu çözüyor; Windows'un dili değişmez.
+function Test-MplabLanguage {
+    if (-not (Test-Mplab)) { return $false }
+    foreach ($ayar in $MplabAyarlari) {
+        if ([IO.File]::ReadAllText($ayar) -notmatch '(?m)^default_options=".*-J-Duser\.language=en') { return $false }
+    }
+    return $true
 }
 
 function Test-Compile {
@@ -183,6 +194,17 @@ function Install-Mplab {
     Invoke-Installer $dosya.FullName
 }
 
+function Set-MplabLanguage {
+    if (-not (Test-Mplab)) { throw 'Önce MPLAB X kurulumu bitmeli.' }
+    foreach ($ayar in $MplabAyarlari) {
+        $metin = [IO.File]::ReadAllText($ayar)
+        if ($metin -match '(?m)^default_options=".*-J-Duser\.language=en') { continue }
+        $yeni = $metin -replace '(?m)^default_options="', 'default_options="-J-Duser.language=en -J-Duser.country=US '
+        if ($yeni -eq $metin) { throw "Beklenen satır bulunamadı: $ayar" }
+        [IO.File]::WriteAllText($ayar, $yeni)
+    }
+}
+
 function Install-GuiPackages {
     if (-not (Test-Path $Python)) { throw 'Önce Python kurulmalı.' }
     if (-not (Test-Path $VenvPython)) { Invoke-Checked 'Python ortamı' $Python @('-m', 'venv', "$Gui\.venv") }
@@ -198,6 +220,7 @@ $Adimlar = @(
     @{ Ad = 'PICSimLab 0.9.3'; Var = { Test-Path $PicSimLab }; Kur = { Install-PicSimLab } }
     @{ Ad = 'com0com sanal portları'; Var = { (Get-VirtualPorts).Count -ge 2 }; Kur = { Install-Com0com } }
     @{ Ad = 'MPLAB X IDE 6.20'; Var = { Test-Mplab }; Kur = { Install-Mplab } }
+    @{ Ad = 'MPLAB X dil ayarı'; Var = { Test-MplabLanguage }; Kur = { Set-MplabLanguage } }
 )
 
 # --- Çalıştırma ---
@@ -226,7 +249,7 @@ Write-Host "`nAkıllı Sera kurulumu`n" -ForegroundColor Cyan
 
 if (-not $Kontrol) {
     Write-Host 'Eksik olanlar resmî sitelerinden indirilip kurulacak:'
-    $Adimlar | Where-Object { $_.Ad -ne 'Deneme kodunu derleme' } | ForEach-Object { Write-Host "  - $($_.Ad)" }
+    $Adimlar | Where-Object { $_.Ad -notin 'Deneme kodunu derleme', 'MPLAB X dil ayarı' } | ForEach-Object { Write-Host "  - $($_.Ad)" }
     Write-Host "`nDevam ederseniz bu programların lisans sözleşmelerini kabul etmiş olursunuz."
     Write-Host 'com0com bir Windows sürücüsü kurar. Windows güvenlik ayarlarınız değiştirilmez.'
     if ((Read-Host "`nDevam edilsin mi? (E/H)") -ne 'E') { Write-Host 'Hiçbir şey kurulmadı.'; exit 0 }

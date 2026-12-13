@@ -44,10 +44,11 @@ MPLAB X'te 6.20 bilerek seçildi: PICkit 3'ü destekleyen son sürüm. Dosyalar�
    cd /d "C:\Program Files (x86)\com0com"
    setupc.exe install PortName=COM# PortName=COM#
    ```
-6. **MPLAB X:** sürücü sorarsa yükleyin. Sondaki XC8 indirme önerisini geçin.
+6. **MPLAB X:** sürücü sorarsa yükleyin. Sondaki XC8 indirme önerisini geçin. XC-DSC penceresi çıkarsa Next deyin. Bitince aşağıdaki dil ayarını yapın.
 
 ## Bilinen sorunlar
 
+- **MPLAB X simülatörü açılmıyor (`null` hatası):** Türkçe Windows'a özgü. `install_all.bat` düzeltir. Elle yapmak için `C:\Program Files\Microchip\MPLABX\v6.20\mplab_platform\etc` içindeki `mplab_ide.conf` ve `mplab_ipe.conf` dosyalarında `default_options="` yazısının hemen sonrasına `-J-Duser.language=en -J-Duser.country=US ` ekleyin. Komut satırındaki `mdb.bat` bu dosyayı kullanmaz; önce `$env:JAVA_TOOL_OPTIONS='-Duser.language=en -Duser.country=US'` çalıştırın.
 - **com0com portları çalışmıyor:** Sürücü eski olduğu için Secure Boot açıkken Windows reddedebilir. Güvenlik ayarlarını değiştirmeyin. Bu program yalnızca PICSimLab'i arayüze bağlamak için gerekli; gerçek devrede ve arayüzün kendi simülasyonunda gerekmez.
 - **`no device-support files specified`:** PIC16Fxxx_DFP eksik ya da derleyiciye `-mdfp` ile verilmemiş.
 - **Port numaraları:** Sanal portlar herkeste farklı olabilir. Script sonunda numaraları yazar.
