@@ -17,6 +17,17 @@ FLAG_AUTO = 0x04
 FLAG_ALARM = 0x08
 FLAG_SENSOR_ERROR = 0x10
 
+# PIC'in otomatik mod eşikleri. Paketle gelmezler: firmware/sera.X/sera.inc ile aynı tutulmalı.
+FAN_ON_TEMPERATURE = 28  # °C, bu değer ve üstünde fan çalışır
+FAN_OFF_TEMPERATURE = 26  # °C, bu değer ve altında fan durur
+AUTO_FAN_SPEED = 200  # PWM
+PUMP_ON_SOIL = 90  # ham ADC, bu değer ve altında pompa çalışır (~%35)
+PUMP_OFF_SOIL = 155  # ham ADC, bu değer ve üstünde pompa durur (~%61)
+
+
+def soil_percent(raw: int) -> int:
+    return round(raw * 100 / 255)
+
 
 @dataclass(frozen=True)
 class Telemetry:
@@ -31,7 +42,7 @@ class Telemetry:
 
     @property
     def soil_percent(self) -> int:
-        return round(self.soil * 100 / 255)
+        return soil_percent(self.soil)
 
     @property
     def fan_percent(self) -> int:

@@ -1,5 +1,5 @@
 @echo off
-rem Akilli Sera: gerekli programlari kurar. Asil isi kurulum\kur.ps1 yapar.
+rem SAGE (Akilli Sera): gerekli programlari kurar. Asil isi kurulum\kur.ps1 yapar.
 setlocal
 set "SCRIPT=%~dp0kurulum\kur.ps1"
 if not exist "%SCRIPT%" (

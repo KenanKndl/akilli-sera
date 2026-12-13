@@ -58,11 +58,6 @@ class SerialSource:
 class SimulatedSource:
     """PIC'in yerine geçer: sera koşullarını ve PIC'teki karar mantığını taklit eder."""
 
-    FAN_ON_TEMPERATURE = 28
-    FAN_OFF_TEMPERATURE = 26
-    PUMP_ON_SOIL = 90  # yaklaşık %35
-    PUMP_OFF_SOIL = 155  # yaklaşık %60
-
     def __init__(self, clock=time.monotonic):
         self._clock = clock
         self._next_packet = clock()
@@ -98,13 +93,13 @@ class SimulatedSource:
 
     def _step(self) -> None:
         if self._auto:
-            if not self.sensor_ok or self._temperature >= self.FAN_ON_TEMPERATURE:
-                self._fan = 200
-            elif self._temperature <= self.FAN_OFF_TEMPERATURE:
+            if not self.sensor_ok or self._temperature >= p.FAN_ON_TEMPERATURE:
+                self._fan = p.AUTO_FAN_SPEED
+            elif self._temperature <= p.FAN_OFF_TEMPERATURE:
                 self._fan = 0
-            if self._soil <= self.PUMP_ON_SOIL:
+            if self._soil <= p.PUMP_ON_SOIL:
                 self._pump = True
-            elif self._soil >= self.PUMP_OFF_SOIL:
+            elif self._soil >= p.PUMP_OFF_SOIL:
                 self._pump = False
         if not self.water_ok:
             self._pump = False
