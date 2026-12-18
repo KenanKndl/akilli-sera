@@ -2,9 +2,11 @@
 ;
 ; Pinler (ayrıntı: docs/devre.md):
 ;   RA0/AN0  toprak nemi potansiyometresi    RC6/RC7  USART TX/RX, 9600 baud
-;   RB0      su seviye anahtarı (GND'ye)     RD0      pompa LED'i
-;   RB1      mod butonu (GND'ye)             RD1      alarm LED'i
-;   RC2      fan LED'i (PWM)                 RC3/RC4  LM75 SCL/SDA
+;   RB0      su seviye butonu (+5V'a, 10k pull-down; basılı = depo boş)
+;   RB1      mod butonu (+5V'a, 10k pull-down; basılı = 1)
+;   RB2      pompa LED'i (yeşil)             RB3      alarm LED'i (kırmızı)
+;   RC2      fan LED'i (PWM, mavi)           RC3/RC4  LM75A SCL/SDA
+; RB3 aynı zamanda PGM bacağıdır; LVP = OFF olduğu için normal çıkış olarak çalışır.
 
     PROCESSOR 16F877A
     #include <xc.inc>
@@ -39,15 +41,15 @@ basla:
     BANKSEL TRISA
     movlw   0x0E                    ; ADC sola yaslı, yalnızca AN0 analog
     movwf   ADCON1
-    movlw   0b00001111              ; PORTB pull-up açık, WDT 1:128 (yaklaşık 2,3 sn)
+    movlw   0b10001111              ; PORTB iç pull-up KAPALI (dışarıda 10k pull-down var), WDT 1:128 (~2,3 sn)
     movwf   OPTION_REG
     movlw   0xFF
     movwf   TRISA
+    movwf   TRISD                   ; PORTD kullanılmıyor, giriş kalsın
+    movlw   0b11110011              ; RB2 ve RB3 çıkış (LED), RB0 ve RB1 giriş (buton)
     movwf   TRISB
     movlw   0b11111011              ; RC2 çıkış; I2C ve USART pinleri 1 kalmalı
     movwf   TRISC
-    movlw   0b11111100              ; RD0 ve RD1 çıkış
-    movwf   TRISD
     BANKSEL PORTB
 
     clrf    sicaklik

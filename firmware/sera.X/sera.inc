@@ -44,10 +44,14 @@
 #define B_GONDER        1           // 500 ms doldu
 #define B_OLCULDU       2           // ilk ölçüm yapıldı (bir daha 0 olmaz)
 
-; giris bitleri (1 = kapalı/basılı)
-#define G_SU            0           // RB0
-#define G_MOD           1           // RB1
+; giris bitleri (titreşimi ayıklanmış hâlleri)
+#define G_SU            0           // RB0: 1 = depoda su var (buton basılı değil)
+#define G_MOD           1           // RB1: 1 = mod butonu basılı
 #define GIRIS_MASKE     0b00000011  // G_SU ve G_MOD
+
+; LED bacakları (PORTB)
+#define LED_POMPA       2           // RB2, yeşil
+#define LED_ALARM       3           // RB3, kırmızı
 
 #define RX_BOYUT        16          // 2'nin kuvveti olmalı
 #define RX_MASKE        0x0F        // RX_BOYUT - 1

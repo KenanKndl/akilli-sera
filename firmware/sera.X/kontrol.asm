@@ -36,9 +36,12 @@ nem_bekle:
     return
 
 ; RB0 ve RB1'i okur. 50 ms arayla iki kez aynı okunan değer kabul edilir,
-; böylece anahtar titreşimi ayıklanır. Mod butonuna her basış modu değiştirir.
+; böylece buton titreşimi ayıklanır. Mod butonuna her basış modu değiştirir.
+; Butonlar +5V'a bağlı, girişlerde 10k pull-down var: basılı = 1.
+; Su butonu basılıyken depo boştur; G_SU "su var" anlamına geldiği için o bit ters çevrilir.
 girisleri_oku:
-    comf    PORTB, W                ; anahtarlar GND'ye bağlı: basılı = 1 olsun
+    movf    PORTB, W
+    xorlw   1 << G_SU               ; RB0 = 0 (basılı değil) -> G_SU = 1 (su var)
     andlw   GIRIS_MASKE
     movwf   gecici
     xorwf   giris_ham, W
@@ -114,13 +117,14 @@ cikislar:
     movwf   CCPR1L
 
     ; LED'ler tek seferde yazılır; ayrı ayrı bsf/bcf kısa yanıp sönmeye yol açabilir.
+    ; PORTB'nin giriş bitlerine (RB0, RB1) yazılan değerin etkisi yoktur.
     clrf    gecici
     btfsc   durum, D_POMPA
-    bsf     gecici, 0
+    bsf     gecici, LED_POMPA
     btfsc   durum, D_ALARM
-    bsf     gecici, 1
+    bsf     gecici, LED_ALARM
     movf    gecici, W
-    movwf   PORTD
+    movwf   PORTB
     return
 
     END
